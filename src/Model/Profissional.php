@@ -8,20 +8,18 @@ class Profissional {
     private string $foto = '';
     private bool $ativo = true;
 
-    //mapeador array(banco)->objeto
     public static function fromArray(array $dados): self {
         $profissional = new self();
-        $profissional->id = $dados['id'] ?? null;
-        $profissional->nome = $dados['nome'] ?? '';
-        $profissional->email = $dados['email'] ?? '';
-        $profissional->telefone = $dados['telefone'] ?? '';
-        $profissional->foto = $dados['foto'] ?? '';
-        $profissional->ativo = $dados['ativo'] ?? true;
-        
+        $profissional->id = isset($dados['id']) ? (int) $dados['id'] : null;
+        $profissional->nome = (string) ($dados['nome'] ?? '');
+        $profissional->email = (string) ($dados['email'] ?? '');
+        $profissional->telefone = (string) ($dados['telefone'] ?? '');
+        $profissional->foto = (string) ($dados['foto'] ?? '');
+        $profissional->ativo = isset($dados['ativo']) ? (bool) $dados['ativo'] : true;
+
         return $profissional;
     }
 
-    // --- ID ---
     public function getId(): ?int {
         return $this->id;
     }
@@ -30,7 +28,6 @@ class Profissional {
         $this->id = $id;
     }
 
-    // --- Nome ---
     public function getNome(): string {
         return $this->nome;
     }
@@ -39,7 +36,6 @@ class Profissional {
         $this->nome = $nome;
     }
 
-    // --- Email ---
     public function getEmail(): string {
         return $this->email;
     }
@@ -48,7 +44,6 @@ class Profissional {
         $this->email = $email;
     }
 
-    // --- Telefone ---
     public function getTelefone(): string {
         return $this->telefone;
     }
@@ -57,7 +52,6 @@ class Profissional {
         $this->telefone = $telefone;
     }
 
-    // --- Foto ---
     public function getFoto(): string {
         return $this->foto;
     }
@@ -66,7 +60,6 @@ class Profissional {
         $this->foto = $foto;
     }
 
-    // --- Ativo (Booleano usa 'is' em vez de 'get') ---
     public function isAtivo(): bool {
         return $this->ativo;
     }
@@ -75,5 +68,3 @@ class Profissional {
         $this->ativo = $ativo;
     }
 }
-
-?>

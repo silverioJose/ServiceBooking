@@ -32,7 +32,7 @@ require_once __DIR__ . '/../../config/config.php';
                 <!--
                 <button class="btn-primary" id="btn-tedma">Tema</button>
                 -->
-                <a href="/SaaS/"
+                <a href="index.php"
                     class="<?= str_contains($uriAtual,  'index.php') ? 'active' : '' ?>">Início</a>
                 <a href="agendar.php"
                     class="<?= str_contains($uriAtual,  'agendar.php') ? 'active' : '' ?>">Agendar</a>

@@ -11,12 +11,12 @@ class Servico {
     //mapeador array(banco)->objeto
     public static function fromArray(array $dados): self {
         $servico = new self();
-        $servico->id = $dados['id'] ?? null;
-        $servico->nome = $dados['nome'] ?? '';
-        $servico->descricao = $dados['descricao'] ?? '';
-        $servico->duracao_minutos = $dados['duracao_minutos'] ?? 0;
-        $servico->preco = $dados['preco'] ?? 0.0;
-        $servico->foto = $dados['foto'] ?? '';
+        $servico->id = isset($dados['id']) ? (int) $dados['id'] : null;
+        $servico->nome = (string) $dados['nome'] ?? '';
+        $servico->descricao = (string) $dados['descricao'] ?? '';
+        $servico->duracao_minutos = (int) $dados['duracao_minutos'] ?? 0;
+        $servico->preco = (float) $dados['preco'] ?? 0.0;
+        $servico->foto = (string) $dados['foto'] ?? '';
         
         return $servico;
     }

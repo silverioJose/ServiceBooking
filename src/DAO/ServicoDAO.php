@@ -11,7 +11,7 @@ class ServicoDAO {
         $this->pdo = $pdo;
     }
 
-    public function getParametros(Servico $servico): array {
+    private function getParametros(Servico $servico): array {
         return [
             ':nome' => $servico->getNome(),
             ':descricao' => $servico->getDescricao(),
@@ -82,7 +82,7 @@ class ServicoDAO {
         return $stmt->execute($params);
     }
 
-    public function excluir($id): bool {
+    public function excluir(int $id): bool {
         $sql = "DELETE FROM servicos WHERE id = :id";
 
         $stmt = $this->pdo->prepare($sql);
